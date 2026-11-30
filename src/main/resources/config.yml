@@ -1,0 +1,76 @@
+# DragonHearts configuration.
+# All text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# Only these player names may use "/dragonhearts give" (the console always can).
+# Set to an empty list [] to allow anyone with the dragonhearts.admin permission.
+give-restricted-to:
+  - Lunar
+# Max health players are reset to when they lose the Heart of The Dragon.
+default-max-health: 20.0
+dragon-heart:
+  # Max health (and current health) set when the Heart of The Dragon is used.
+  max-health: 15.0
+innocent-heart:
+  add-health: 1.0          # max health added per Heart of the innocent
+  max-health-cap: 20.0     # max health can never go above this
+  start-interval-ticks: 24 # ticks between the first two heartbeats
+  step-ticks: 2            # each heartbeat comes this many ticks sooner
+  min-interval-ticks: 4    # fastest heartbeat gap
+fragment:
+  cooldown-seconds: 3
+realm:
+  world-name: dragon_realm
+  platform-radius: 10      # keep this at 24 or below
+wisp:
+  size: 4.0                # diameter in blocks (hitbox + particle sphere)
+  prefix: "<dark_purple><bold>DRAGON WISP</bold> <dark_gray>»</dark_gray> <light_purple>"
+  dialogue:
+    - "...You carry a piece of someone's soul."
+    - "The Egg remembers every heart it has taken."
+    - "Come back when you know what you want from me."
+# Optional: send the resource pack to players on join.
+resource-pack:
+  url: ""
+  sha1: ""
+  force: false
+items:
+  dragon_heart:
+    material: HEART_OF_THE_SEA
+    name: "<!italic><light_purple>The Heart of The Dragon"
+    lore:
+      - "<italic><light_purple>It's split in half."
+    vanishing-curse: false
+    hide-enchants: true
+    glint: true
+    unstackable: true
+    tooltip-style: "dragonhearts:dragon_heart"
+  fragment:
+    material: AMETHYST_SHARD
+    name: "<!italic><light_purple>A fragment of something tainted.."
+    lore:
+      - "<italic><light_purple>A part of ones soul, now ripped out."
+    vanishing-curse: true
+    hide-enchants: true
+    glint: false
+    unstackable: true
+    tooltip-style: "dragonhearts:fragment"
+  innocent_heart:
+    material: GHAST_TEAR
+    name: "<!italic><red>Heart of the innocent."
+    lore:
+      - "<italic><red>The Egg roars within you, ripping out your victims heart."
+      - "<italic><red>You feel drawn towards eating it..."
+    vanishing-curse: false
+    hide-enchants: true
+    glint: true
+    unstackable: false
+    tooltip-style: "dragonhearts:innocent_heart"
+messages:
+  dragon-heart-use: "<light_purple>The Heart becomes a part of you."
+  dragon-heart-already: "<gray>The Heart is already a part of you."
+  innocent-use: "<light_purple>The Egg consumes heart, a part of it being restored."
+  innocent-capped: "<gray>Nothing more of you can be restored."
+  realm-enter: "<dark_purple>The air grows heavy as the Dragon Realm swallows you..."
+  realm-leave: "<gray>The realm lets you go."
+  realm-unavailable: "<red>The Dragon Realm is not available right now."
+  wisp-fragment: "<dark_purple>The Wisp stares at the fragment in silence... <gray>(nothing happens yet)"
+  no-permission: "<red>You can't do that."
